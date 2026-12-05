@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LYXEE</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,500&family=Inter:wght@300;400&display=swap">
+<style>
+:root{--bg:#0b1f12;--bg2:#12301d;--ink:#efe3c8;--mut:#9fac92;--line:rgba(239,227,200,.2);--acc:#d9c48f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1f12}}
+:root[data-theme="dark"]{--bg:#0b1f12}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-weight:300;min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.2;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.beam{position:fixed;top:-20vh;left:-25vw;width:90vw;height:70vh;background:linear-gradient(115deg,rgba(217,196,143,.28),rgba(217,196,143,0) 70%);transform:rotate(-8deg);filter:blur(40px);pointer-events:none;z-index:0;animation:sway 14s ease-in-out infinite alternate}
+@keyframes sway{to{transform:rotate(-3deg) translateX(6vw);opacity:.7}}
+.serif{font-family:'Cormorant Garamond',Georgia,serif}
+header{position:relative;z-index:1;text-align:center;padding:90px 16px 18px}
+h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;letter-spacing:.32em;font-size:clamp(52px,16vw,130px);margin:0 0 0 .32em;line-height:1}
+.tag{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(16px,3.6vw,22px);color:var(--acc);margin-top:14px}
+.rule{display:flex;align-items:center;justify-content:center;gap:14px;margin:22px auto 0;color:var(--mut);font-size:10px;letter-spacing:.4em;text-transform:uppercase}
+.rule::before,.rule::after{content:"";height:1px;width:60px;background:var(--line)}
+nav{position:relative;z-index:1;display:flex;justify-content:center;gap:26px;margin:26px 0 12px;flex-wrap:wrap}
+nav button{background:none;border:0;border-bottom:1px solid transparent;color:var(--mut);font:italic 500 20px 'Cormorant Garamond',Georgia,serif;padding:4px 2px;cursor:pointer;letter-spacing:.04em}
+nav button.on,nav button:hover{color:var(--ink);border-color:var(--acc)}
+nav button.up{color:var(--acc)}
+main{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:16px 18px 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:46px 30px}
+.card{cursor:pointer;opacity:0;transform:translateY(18px);animation:in .9s forwards}
+@keyframes in{to{opacity:1;transform:none}}
+.strip{position:relative;overflow:hidden;background:#050b07;box-shadow:0 24px 50px rgba(0,0,0,.55)}
+.strip::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,31,18,0) 55%,rgba(11,31,18,.55));pointer-events:none}
+.cover{aspect-ratio:16/10;background:var(--bg2) center/cover no-repeat;transition:transform 1.4s cubic-bezier(.2,.8,.2,1),filter .6s;filter:brightness(.92)}
+.card:hover .cover{transform:scale(1.06);filter:brightness(1.12)}
+.card h3{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:26px;margin:20px 0 0;line-height:1.1}
+.card p{margin:5px 0 0;color:var(--mut);font-size:10px;letter-spacing:.28em;text-transform:uppercase}
+.bar{text-align:center;margin:6px 0 34px}
+.bar h2{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:300;font-size:clamp(34px,8vw,64px);margin:12px 0 4px;line-height:1.05}
+.back{background:none;border:0;color:var(--mut);font-size:11px;letter-spacing:.3em;text-transform:uppercase;cursor:pointer}
+.back:hover{color:var(--acc)}
+.muted{color:var(--mut);font-size:11px;letter-spacing:.25em;text-transform:uppercase}
+.photos{columns:2 340px;column-gap:26px}
+.ph{position:relative;break-inside:avoid;margin:0 0 26px;background:#050b07;box-shadow:0 20px 44px rgba(0,0,0,.6);opacity:0;animation:in 1s forwards;overflow:hidden}
+.ph img{width:100%;display:block;cursor:zoom-in;transition:transform 1.2s cubic-bezier(.2,.8,.2,1),filter .5s;filter:brightness(.95)}
+.ph:hover img{transform:scale(1.03);filter:brightness(1.15)}
+.ph .no{position:absolute;left:14px;bottom:10px;font:italic 15px 'Cormorant Garamond',Georgia,serif;color:var(--acc);text-shadow:0 1px 8px #000;opacity:.0;transition:opacity .4s}
+.ph:hover .no{opacity:1}
+.star{position:absolute;top:14px;right:14px;background:rgba(11,31,18,.75);border:0;padding:3px 9px;font-size:16px;color:var(--acc);cursor:pointer}
+.panel{max-width:620px;margin:0 auto;border:1px solid var(--line);background:rgba(18,48,29,.7);padding:30px 26px;backdrop-filter:blur(6px)}
+.panel h2{font:italic 300 40px 'Cormorant Garamond',Georgia,serif;margin:0 0 6px;text-align:center}
+.panel label{display:block;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--mut);margin:20px 0 6px}
+input[type=text],input[type=date]{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--ink);padding:9px 2px;font:italic 20px 'Cormorant Garamond',Georgia,serif;color-scheme:dark;border-radius:0}
+input:focus{outline:none;border-color:var(--acc)}
+.drop{display:block;border:1px dashed var(--acc);padding:34px 14px;text-align:center;cursor:pointer;color:var(--acc);font:italic 22px 'Cormorant Garamond',Georgia,serif;margin-top:6px}
+.drop input{display:none}.drop small{display:block;font:300 10px Inter,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:var(--mut);margin-top:8px}
+.btn{font:400 11px Inter,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--bg);background:var(--ink);border:0;padding:14px 26px;cursor:pointer;margin-top:24px}
+.btn.ghost{background:none;color:var(--mut);border:1px solid var(--line);margin-left:8px}
+.btn:disabled{opacity:.5}
+.prog{height:2px;background:var(--line);margin-top:18px}.prog i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
+.msg{margin:14px 0 0;color:var(--acc);font-size:13px;min-height:18px;text-align:center}
+.del{right:auto;left:14px;color:var(--mut)}
+#lb{position:fixed;inset:0;background:rgba(4,12,7,.97);display:none;align-items:center;justify-content:center;z-index:60}
+#lb.open{display:flex}
+#lb img{max-width:96vw;max-height:86vh;object-fit:contain;box-shadow:0 0 80px rgba(217,196,143,.12)}
+#lb button{position:absolute;background:none;border:0;font-size:34px;color:var(--ink);padding:16px;cursor:pointer}
+#lb .x{top:calc(env(safe-area-inset-top,0px) + 4px);right:4px}#lb .p{left:0}#lb .n{right:0}
+#lb a{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);color:var(--acc);font-size:10px;letter-spacing:.3em;text-transform:uppercase}
+.empty{text-align:center;color:var(--mut);padding:70px 10px;font:italic 26px 'Cormorant Garamond',Georgia,serif}
+footer{position:relative;z-index:1;text-align:center;color:var(--mut);font-size:10px;letter-spacing:.4em;padding:30px 0 50px;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div class="beam"></div>
+<header><h1>LYXEE</h1><div class="tag">chasing the last light</div><div class="rule">light · shadow · silhouette</div></header>
+<nav id="tabs"></nav>
+<main id="app"></main>
+<footer>© LYXEE · all frames reserved<br><button id="adm" style="margin-top:16px;background:none;border:1px solid var(--line);color:var(--mut);font:300 10px Inter,sans-serif;letter-spacing:.3em;text-transform:uppercase;padding:8px 16px;cursor:pointer">Admin</button><div id="admnote" style="margin-top:10px;letter-spacing:.08em;text-transform:none;font-size:12px"></div></footer>
+<div id="lb"><button class="x" id="lx">×</button><button class="p" id="lp">‹</button><img id="li" alt=""><button class="n" id="ln">›</button><a id="lo" target="_blank" rel="noopener">View original ↗</a></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+/* ====== FILL THESE TWO (Supabase > Project Settings > API). The anon key is safe to be public. ====== */
+const SUPABASE_URL='https://yyndakeuwkmhiictrpyr.supabase.co';
+const SUPABASE_KEY='sb_publishable_DxqTXti3qkbas0CDR7rzPA_O-RqHFPt';
+/* ================================================================================================== */
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+let canEdit=false,photos=[],weeks={},view={tab:'weeks',open:null},lbList=[],lbI=0,status='';
+const $=s=>document.querySelector(s);
+const el=(t,a={},...k)=>{const e=document.createElement(t);for(const x in a){if(x==='class')e.className=a[x];else if(x.startsWith('on'))e[x]=a[x];else e.setAttribute(x,a[x])}k.flat().forEach(c=>e.append(c&&c.nodeType?c:document.createTextNode(c??'')));return e};
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+function monday(d=new Date()){const x=new Date(d);x.setDate(x.getDate()-((x.getDay()+6)%7));return ymd(x)}
+const fmtDay=s=>{const[y,m,d]=s.split('-').map(Number);return d+' '+MONTHS[m-1]+' '+y};
+const monthKey=s=>s.slice(0,7);
+const monthName=k=>{const[y,m]=k.split('-').map(Number);return MONTHS[m-1]+' '+y};
+const clean=s=>s.replace(/[^a-z0-9._-]/gi,'_');
+const num=n=>String(n).padStart(2,'0');
+const fileUrl=p=>sb.storage.from('photos').getPublicUrl(p).data.publicUrl;
+
+async function load(){
+  const [p,w]=await Promise.all([sb.from('photos').select('*').order('name'),sb.from('weeks').select('*')]);
+  if(p.error){status='Could not load photos: '+p.error.message;render();return}
+  photos=(p.data||[]).map(r=>({...r,url:fileUrl(r.path)}));
+  weeks={};(w.data||[]).forEach(r=>weeks[r.week]=r.title);
+  render();
+}
+function groups(){
+  const by={};const key=view.tab==='weeks'?(p=>p.week):(p=>monthKey(p.day||p.week));
+  photos.forEach(p=>(by[key(p)]??=[]).push(p));
+  return Object.entries(by).sort((a,b)=>b[0].localeCompare(a[0]));
+}
+function render(){
+  const t=$('#tabs');t.replaceChildren();
+  [['weeks','Weekly albums'],['months','Monthly recaps']].forEach(([k,l])=>t.append(el('button',{class:view.tab===k&&!view.open?'on':'',onclick:()=>{view={tab:k,open:null};render()}},l)));
+  if(canEdit)t.append(el('button',{class:'up'+(view.open==='__new'?' on':''),onclick:()=>{view.open='__new';render()}},'+ Upload'));
+  $('#adm').textContent=canEdit?'Sign out':'Admin';
+  const a=$('#app');a.replaceChildren();
+  if(view.open==='__login')return renderLogin(a);
+  if(view.open==='__new')return renderUpload(a);
+  if(view.open)return renderAlbum(a);
+  const g=groups();
+  if(!g.length){a.append(el('div',{class:'empty'},status||(canEdit?'The roll is empty. Tap “+ Upload” to develop your first week.':'No albums yet.')));return}
+  const grid=el('div',{class:'grid'});
+  g.forEach(([k,list],i)=>{
+    const cover=list.find(p=>p.fav)||list[0];
+    const title=view.tab==='weeks'?(weeks[k]||'Week of '+fmtDay(k)):monthName(k);
+    grid.append(el('div',{class:'card',style:`animation-delay:${i*90}ms`,onclick:()=>{view.open=k;render()}},
+      el('div',{class:'strip'},el('div',{class:'cover',style:`background-image:url('${cover.url}')`})),
+      el('h3',{},title),
+      el('p',{},(view.tab==='weeks'?fmtDay(k)+' · ':'Recap · ')+list.length+' frame'+(list.length>1?'s':''))));
+  });
+  a.append(grid);
+}
+function renderAlbum(a){
+  const k=view.open;
+  const list=photos.filter(p=>view.tab==='weeks'?p.week===k:monthKey(p.day||p.week)===k).sort((x,y)=>(view.tab==='months'?(y.fav|0)-(x.fav|0):0)||x.week.localeCompare(y.week)||x.name.localeCompare(y.name));
+  const title=view.tab==='weeks'?(weeks[k]||'Week of '+fmtDay(k)):monthName(k)+' — the recap';
+  a.append(el('div',{class:'bar'},el('button',{class:'back',onclick:()=>{view.open=null;render()}},'← all albums'),
+    el('h2',{},title),
+    el('span',{class:'muted'},(view.tab==='weeks'?fmtDay(k)+' · ':'')+list.length+' frames'+(view.tab==='months'?' · favourites first':''))));
+  const wrap=el('div',{class:'photos'});
+  list.forEach((p,i)=>{
+    const box=el('div',{class:'ph',style:`animation-delay:${Math.min(i,12)*60}ms`},el('img',{src:p.url,loading:'lazy',alt:p.name,onclick:()=>openLb(list,i)}),el('span',{class:'no'},'№ '+num(i+1)));
+    if(canEdit){
+      box.append(el('button',{class:'star',title:'Favourite',onclick:async e=>{e.stopPropagation();await sb.from('photos').update({fav:!p.fav}).eq('id',p.id);load()}},p.fav?'★':'☆'));
+      let armed=false,t;
+      const d=el('button',{class:'star del',title:'Remove this photo',onclick:async e=>{
+        e.stopPropagation();
+        if(!armed){armed=true;d.textContent='Remove?';d.style.color='#ff9d8a';t=setTimeout(()=>{armed=false;d.textContent='✕';d.style.color=''},3000);return}
+        clearTimeout(t);d.disabled=true;d.textContent='…';
+        await sb.storage.from('photos').remove([p.path]);
+        const r=await sb.from('photos').delete().eq('id',p.id);
+        if(r.error){d.disabled=false;d.textContent='✕';return}
+        if(!photos.some(q=>q.id!==p.id&&q.week===p.week))await sb.from('weeks').delete().eq('week',p.week);
+        load();
+      }},'✕');
+      box.append(d);
+    }
+    wrap.append(box);
+  });
+  a.append(wrap);
+}
+function renderLogin(a){
+  const email=el('input',{type:'text',placeholder:'Admin email',autocomplete:'username'});
+  const pw=el('input',{type:'text',placeholder:'Password',autocomplete:'current-password'});pw.type='password';
+  const msg=el('p',{class:'msg'},'');
+  const go=el('button',{class:'btn',onclick:async()=>{
+    go.disabled=true;msg.textContent='Signing in…';
+    const{error}=await sb.auth.signInWithPassword({email:email.value.trim(),password:pw.value});
+    go.disabled=false;
+    if(error){msg.textContent='Login failed: '+error.message;return}
+    canEdit=true;view={tab:'weeks',open:null};render();
+  }},'Sign in');
+  pw.onkeydown=e=>{if(e.key==='Enter')go.click()};
+  a.append(el('div',{class:'panel'},el('h2',{},'Admin'),el('label',{},'Email'),email,el('label',{},'Password'),pw,
+    el('div',{style:'text-align:center'},go,el('button',{class:'btn ghost',onclick:()=>{view.open=null;render()}},'Cancel')),msg));
+}
+function renderUpload(a){
+  const title=el('input',{type:'text',placeholder:'Name this week…'});
+  const date=el('input',{type:'date',value:ymd(new Date())});
+  const files=el('input',{type:'file',accept:'image/*',multiple:'multiple'});
+  const dz=el('span',{},'Choose photos');
+  files.onchange=()=>{dz.textContent=files.files.length?files.files.length+' photo'+(files.files.length>1?'s':'')+' selected':'Choose photos'};
+  const prog=el('div',{class:'prog'},el('i'));
+  const msg=el('p',{class:'msg'},'');
+  const go=el('button',{class:'btn',onclick:async()=>{
+    if(!files.files.length){msg.textContent='Choose at least one photo first.';return}
+    const day=date.value||ymd(new Date());const w=monday(new Date(day+'T12:00:00'));
+    go.disabled=true;let done=0;const fail=[];const list=[...files.files];
+    for(const f of list){
+      msg.textContent=`Developing ${done+1} of ${list.length}…`;
+      const path=`${w}/${Date.now()}-${clean(f.name)}`;
+      // original file, uploaded as-is: no resizing, no compression
+      const up=await sb.storage.from('photos').upload(path,f,{contentType:f.type,cacheControl:'31536000',upsert:false});
+      if(up.error)fail.push(f.name+': '+up.error.message);
+      else{const ins=await sb.from('photos').insert({path,name:clean(f.name),week:w,day,fav:false});if(ins.error)fail.push(f.name+': '+ins.error.message)}
+      done++;prog.firstChild.style.width=(done/list.length*100)+'%';
+    }
+    if(title.value.trim()){const r=await sb.from('weeks').upsert({week:w,title:title.value.trim()});if(r.error)fail.push('album name: '+r.error.message)}
+    go.disabled=false;await load();
+    if(fail.length)msg.textContent='Problem — '+fail.join(' | ');
+    else{view={tab:'weeks',open:w};render()}
+  }},'Upload');
+  a.append(el('div',{class:'panel'},el('h2',{},'A new roll'),
+    el('div',{class:'muted',style:'text-align:center'},'Photos are kept exactly as shot'),
+    el('label',{},'Album name'),title,el('label',{},'Any day in that week'),date,
+    el('label',{},'Photos'),el('label',{class:'drop',style:'margin-top:6px;letter-spacing:0;text-transform:none;font-size:22px'},files,dz,el('small',{},'Original quality')),
+    el('div',{style:'text-align:center'},go,el('button',{class:'btn ghost',onclick:()=>{view.open=null;render()}},'Cancel')),prog,msg));
+}
+function openLb(list,i){lbList=list;lbI=i;showLb();$('#lb').classList.add('open')}
+function showLb(){const p=lbList[lbI];$('#li').src=p.url;$('#lo').href=p.url}
+$('#lx').onclick=()=>$('#lb').classList.remove('open');
+$('#lp').onclick=()=>{lbI=(lbI-1+lbList.length)%lbList.length;showLb()};
+$('#ln').onclick=()=>{lbI=(lbI+1)%lbList.length;showLb()};
+document.addEventListener('keydown',e=>{if(!$('#lb').classList.contains('open'))return;if(e.key==='Escape')$('#lx').click();if(e.key==='ArrowLeft')$('#lp').click();if(e.key==='ArrowRight')$('#ln').click()});
+$('#adm').onclick=async()=>{
+  if(canEdit){await sb.auth.signOut();canEdit=false;view={tab:'weeks',open:null};render()}
+  else{view.open='__login';render()}
+};
+render();
+sb.auth.getSession().then(({data})=>{canEdit=!!data.session;load()});
+</script>
+</body>
+</html>
